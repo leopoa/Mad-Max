@@ -1,0 +1,197 @@
+<form class='{{cssClass}} {{npc.type}} {{actor.type}} flexcol' autocomplete='off'>
+    <header class='sheet-header character'>
+        <img
+            class='profile-img'
+            src='{{actor.img}}'
+            data-edit='img'
+            title='{{actor.name}}'
+            height='100'
+            width='100'
+        />
+        <div class='twd-fields'>
+
+            <div class='twd-fields-group'>
+
+                <div class='twd-field'>
+                    <label for='name'>{{loc 'name'}}:</label>
+                    <input id='name' name='name' type='text' value='{{actor.name}}' />
+                </div>
+                
+
+            </div>
+
+            <div class='twd-fields-group'>
+                <div class='twd-field'>              
+
+                    <label for='armor'>Tanque</label>
+                    <input
+                        type='number'
+                        name='system.tanque.value'
+                        data-dtype='Number'
+                        value='{{system.tanque.value}}'
+                    /> 
+                    <label> / </label>
+                    <input
+                        type='number'
+                        name='system.tanqueTotal.value'
+                        data-dtype='Number'
+                        value='{{system.tanqueTotal.value}}'
+                    /> 
+
+                </div>
+
+
+                <div class='twd-field'>  
+                    <label for='armor'>Consumo</label>
+                    <input
+                        type='number'
+                        name='system.consumo.value'
+                        data-dtype='Number'
+                        value='{{system.consumo.value}}'
+                    /> 
+                    <label> / </label>
+                    <input
+                        type='number'
+                        name='system.consumoTotal.value'
+                        data-dtype='Number'
+                        value='{{system.consumoTotal.value}}'
+                    /> 
+
+                </div>
+
+                <div class='twd-field'>  
+                    <label for='armor'>Aprimoramento</label>
+                    <input
+                        type='number'
+                        name='system.aprimoramento.value'
+                        data-dtype='Number'
+                        value='{{system.aprimoramento.value}}'
+                    /> 
+                </div>
+
+                <div class='twd-field'>  
+                    <label for='armor'>Passageiros</label>
+                    <input
+                        type='number'
+                        name='system.passageiros.value'
+                        data-dtype='Number'
+                        value='{{system.passageiros.value}}'
+                    /> 
+                </div>
+
+            </div>
+
+            <div class='twd-fields-group'>
+
+                 <div class='twd-field'>  
+                    <label for='armor'>Bônus</label>
+                    <input
+                        type='number'
+                        name='system.maneuverability.value'
+                        data-dtype='Number'
+                        value='{{system.maneuverability.value}}'
+                    /> 
+                    <label> / </label>
+                    <input
+                        type='number'
+                        name='system.maneuverabilityTotal.value'
+                        data-dtype='Number'
+                        value='{{system.maneuverabilityTotal.value}}'
+                    /> 
+                </div>    
+
+                <div class='twd-field'>  
+                    <label for='armor'>Armadura</label>
+                    <input
+                        type='number'
+                        name='system.armor.value'
+                        data-dtype='Number'
+                        value='{{system.armor.value}}'
+                    /> 
+                    <label> / </label>
+                    <input
+                        type='number'
+                        name='system.armorTotal.value'
+                        data-dtype='Number'
+                        value='{{system.armorTotal.value}}'
+                    /> 
+                </div>
+
+                <div class='twd-field'>  
+                    <label for='armor'>Resiliência</label>
+                    <input
+                        type='number'
+                        name='system.hull.value'
+                        data-dtype='Number'
+                        value='{{system.hull.value}}'
+                    /> 
+                    <label> / </label>
+                    <input
+                        type='number'
+                        name='system.hullTotal.value'
+                        data-dtype='Number'
+                        value='{{system.hullTotal.value}}'
+                    /> 
+                </div>
+
+                 <div class='twd-field'>  
+                    <label for='armor'>Dano</label>
+                    <input
+                        type='number'
+                        name='system.damage.value'
+                        data-dtype='Number'
+                        value='{{system.damage.value}}'
+                    /> 
+                    
+                </div>
+
+            </div>
+            
+        </div>
+    </header>
+
+    <br/>
+
+    <section class='sheet-body'>
+
+        <div class='sheet-section'>
+            
+
+            <div class='twd-fields-group'>
+
+                <div class='twd-fields' style="width: 50%;">
+        
+                    <div class='twd-field long'>
+                        <label>{{loc 'notes'}}:</label>
+                        {{editor
+                            content=system.description
+                            target='system.description'
+                            rollData=rollData
+                            button=true
+                            owner=owner
+                            editable=editable
+                        }}
+                    </div>
+                </div>
+
+                <div class='twd-fields' style="width: 50%;">
+        
+                    <div class='twd-field long' >
+                        <label>{{loc 'notes'}}:</label>
+                        {{editor
+                            content=system.notas
+                            target='system.notas'
+                            rollData=rollData
+                            button=true
+                            owner=owner
+                            editable=editable
+                        }}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+</form>

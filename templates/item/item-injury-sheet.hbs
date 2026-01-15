@@ -1,0 +1,59 @@
+<form class='{{cssClass}} injury' autocomplete='off'>
+    <header>
+        <img src='{{item.img}}' data-edit='img' title='{{item.name}}' />
+        <h1>
+            <input name='name' type='text' value='{{item.name}}' placeholder='{{loc "name"}}' />
+        </h1>
+    </header>
+    <section>
+        <div class='twd-fields'>
+            <div class='twd-fields-group'>
+                <div class='twd-field injury-field'>
+                    <label>{{loc 'injuries.lethal'}}:</label>
+
+                    <select data-dtype='Boolean' name='system.lethal'>
+                        <option value='false' {{isSelected (not system.lethal)}}>{{loc
+                                'no'
+                            }}</option>
+                        <option value='true' {{isSelected system.lethal}}>{{loc 'yes'}}</option>
+                    </select>
+                </div>
+
+                <div class='twd-field injury-field'>
+                    <label>{{loc 'injuries.penalty'}}:</label>
+                    <select data-dtype='Number' name='system.penalty'>
+                        <option value='0' {{isSelected (eq system.penalty 0)}}>-</option>
+                        <option value='-1' {{isSelected (eq system.penalty -1)}}>-1</option>
+                        <option value='-2' {{isSelected (eq system.penalty -2)}}>-2</option>
+                        <option value='-3' {{isSelected (eq system.penalty -3)}}>-3</option>
+                        <option value='-4' {{isSelected (eq system.penalty -4)}}>-4</option>
+                        <option value='-5' {{isSelected (eq system.penalty -5)}}>-5</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class='twd-fields-group'>
+                <div class='twd-field injury-field'>
+                    <label>{{loc 'injuries.time_limit'}}:</label>
+                    <input name='system.time_limit' id='time_limit' type='text' value='{{system.time_limit}}' />
+                </div>
+
+                <div class='twd-field injury-field'>
+                    <label>{{loc 'injuries.recovery_time'}}:</label>
+                    <select name='system.recovery_time'>
+                        <option value='' {{isSelected (eq system.recovery_time '')}}>-</option>
+                        <option value='proximo' {{isSelected (eq system.recovery_time 'proximo')}} > Até o próximo teste</option>
+                        <option value='cena' {{isSelected (eq system.recovery_time 'cena')}} > Até o fim da cena</option>
+                        <option value='dia' {{isSelected (eq system.recovery_time 'dia')}} > 24 horas</option>
+                        <option value='' {{isSelected (eq system.recovery_time '')}}>-</option>
+                        <option value='minutes' {{isSelected (eq system.recovery_time 'minutes')}} >{{loc 'units.minutes'}}</option>
+                        <option value='hours' {{isSelected (eq system.recovery_time 'hours')}}>{{loc 'units.hours' }}</option>
+                        <option value='days' {{isSelected (eq system.recovery_time 'days')}}>{{loc 'units.days' }}</option>
+                        <option value='weeks' {{isSelected (eq system.recovery_time 'weeks')}}>{{loc 'units.weeks' }}</option>
+                        <option value='months' {{isSelected (eq system.recovery_time 'months')}} >{{loc 'units.months'}}</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

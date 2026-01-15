@@ -1,0 +1,36 @@
+{
+    "name": "mad-max",
+    "title": "mad-max",
+    "description": "mad-max",
+    "version": "1.0.0",
+    "compatibility": {
+        "minimum": "10",
+        "verified": "11",
+        "maximum": "11"
+    },
+    "authors": [{ "name": "Amarilho" }],
+    "esmodules": ["thewalkingdead.js"],
+    "styles": ["thewalkingdead.css"],
+    "scripts": [],
+    "packs": [],
+    "languages": [        
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        },
+        {
+            "lang": "pt-BR",
+            "name": "Brazilian Portuguese",
+            "path": "lang/pt-br.json"
+        }
+    ],
+    "gridDistance": 5,
+    "gridUnits": "ft",
+    "primaryTokenAttribute": "health.value",
+    "secondaryTokenAttribute": "stress.value",
+    "url": "https://github.com/erizocosmico/foundry-thewalkingdead",
+    "manifest": "https://github.com/erizocosmico/foundry-thewalkingdead/releases/latest/download/system.json",
+    "download": "https://github.com/erizocosmico/foundry-thewalkingdead/releases/latest/download/system.zip",
+    "license": "LICENSE"
+}

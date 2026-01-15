@@ -1,0 +1,58 @@
+<form class='{{cssClass}}' autocomplete='off'>
+    <header>
+        <img src='{{item.img}}' data-edit='img' title='{{item.name}}' />
+        <h1>
+            <input name='name' type='text' value='{{item.name}}' placeholder='{{loc "name"}}' />
+        </h1>
+    </header>
+    <section>
+        <div class='twd-fields'>
+            <div class='twd-field'>
+                <label for='prerequisite'>{{loc 'talents.prerequisite'}}:</label>
+                <input
+                    id='prerequisite'
+                    type='text'
+                    name='system.prerequisite'
+                    value='{{system.prerequisite}}'
+                />
+            </div>
+
+            <div class='twd-field gear-field'>
+                <label>{{loc 'skill'}}</label>
+                <select name='system.skill'>
+                    {{selectOptions skills selected=system.skill}}        
+                    <option value="pericia" {{#if (eq system.skill "pericia")}}selected{{/if}}>Perícia de Classe</option>            
+                </select>
+            </div>
+
+            <div class='twd-field gear-field'>
+                <label>{{loc 'equipment.bonus'}}</label>
+                <select data-dtype='Number' name='system.bonus'>
+                    <option value='0' {{isSelected (eq system.bonus 0)}}>-</option>
+                    <option value='1' {{isSelected (eq system.bonus 1)}}>1</option>
+                    <option value='2' {{isSelected (eq system.bonus 2)}}>2</option>
+                    <option value='3' {{isSelected (eq system.bonus 3)}}>3</option>
+                    <option value='4' {{isSelected (eq system.bonus 4)}}>4</option>
+                    <option value='5' {{isSelected (eq system.bonus 5)}}>5</option>
+                    <option value='6' {{isSelected (eq system.bonus 6)}}>6</option>
+                    <option value='7' {{isSelected (eq system.bonus 7)}}>7</option>
+                    <option value='8' {{isSelected (eq system.bonus 8)}}>8</option>
+                    <option value='9' {{isSelected (eq system.bonus 9)}}>9</option>
+                    <option value='10' {{isSelected (eq system.bonus 10)}}>10</option>
+                </select>
+            </div>
+
+            <div class='twd-field long'>
+                <label>{{loc 'description'}}:</label>
+                {{editor
+                    content=system.description
+                    target='system.description'
+                    rollData=rollData
+                    button=true
+                    owner=owner
+                    editable=editable
+                }}
+            </div>
+        </div>
+    </section>
+</form>
