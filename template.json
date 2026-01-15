@@ -252,6 +252,8 @@
             "templates": ["base"],
             "prerequisite": "",
             "expanded": false,
+            "penaltySkill": "",
+            "penaltyValue": 0,
             "skill": "",
             "bonus": 0
         },

@@ -433,9 +433,23 @@ class S extends Actor {
     }));
   }
   penalties(e) {
-    if(e){
+    if (e) {
       let t = 0;
-      return e === "mobility" && (t = this.items.filter((s) => s.type === "armor22" && s.system.equipped).reduce((s, r) => s + r.system.penalty, 0)), this.items.filter((s) => s.type === "injury").reduce((s, r) => s + r.system.penalty, 0) + t;
+      // Penalidade de armadura
+      if (e === "mobility") {
+        t = this.items.filter((s) => s.type === "armor" && s.system.equipped)
+                     .reduce((s, r) => s + (Number(r.system.penalty) || 0), 0);
+      }
+      
+      // Penalidade de Ferimentos
+      const injuryPenalty = this.items.filter((s) => s.type === "injury")
+                                     .reduce((s, r) => s + (Number(r.system.penalty) || 0), 0);
+      
+      // Penalidade vinda de Talentos (conforme implementado anteriormente)
+      const talentPenalty = this.items.filter((s) => s.type === "talent" && s.system.penaltySkill === e)
+                                     .reduce((s, r) => s + (Number(r.system.penaltyValue) || 0), 0);
+
+      return injuryPenalty + talentPenalty + t;
     }
     return 0;
   }
@@ -532,13 +546,22 @@ async rollArmadura(e, t = 0, s = void 0) {
       
   }
 
-  async rollSkill(e, t = 0, s = void 0) {
+   async rollSkill(e, t = 0, s = void 0) {
     console.log('--- roll skill ' + e);
     var i;
     const r = this.system;
+
+    // --- NOVA LÓGICA DE BÔNUS DE TALENTO ---
+    // Busca bônus de talentos que possuam esta perícia 'e' selecionada
+    const talentBonus = this.items
+      .filter(item => item.type === "talent" && item.system.skill === e)
+      .reduce((total, item) => total + (Number(item.system.bonus) || 0), 0);
+    // ---------------------------------------
+
     await b({
       actor: this,
-      pool: this.pool(e) + t,
+      // Aqui somamos o bônus do talento ao pool original e ao modificador manual (t)
+      pool: this.pool(e) + t + talentBonus, 
       stress: ((i = r.stress) == null ? void 0 : i.value) || 0,
       penalties: this.penalties(e),
       label: s ? s.name : game.i18n.localize(c("skills", e)),
@@ -625,19 +648,22 @@ class T extends Item {
     if (!this.system.skill)
       return await this.show();
 
-    console.log('-------------------------------------------------------------------------------------------------------------------------------------------------------000');
-    console.log(this.actor);
-    console.log(this.system);
-    console.log(this.system.stress);
-    console.log(this.actor.system.stress);
-    console.log(this.system.bonus);
-    console.log(this.system.skill);
-    console.log('-------------------------------------------------------------------------------------------------------------------------------------------------------000');
+    // CORREÇÃO: Garantir que capturamos o bônus e a perícia do objeto system
+    const bonus = Number(this.system.bonus) || 0;
+    const skill = this.system.skill;
 
-    if (this.system.skill === "pericia")   
-      await this.actor.rollPericia(this.system.bonus, 0,this.prepareChatData())
-    else 
-      await this.actor.rollSkill(this.system.skill, this.system.bonus, this.prepareChatData());
+    console.log("----------");
+    console.log("bonus " + bonus);
+    console.log("skill" + skill);
+    console.log("----------");
+
+    if (skill === "pericia") {
+      // Rolagem de perícia de classe usando o bônus como pool base
+      await this.actor.rollPericia(bonus, 0, this.prepareChatData());
+    } else {
+      // Rolagem de perícia comum somando o bônus do talento
+      await this.actor.rollSkill(skill, bonus, this.prepareChatData());
+    }
   }
   prepareChatData() {
     return {

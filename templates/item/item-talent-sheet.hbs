@@ -8,7 +8,7 @@
     <section>
         <div class='twd-fields'>
             <div class='twd-field'>
-                <label for='prerequisite'>{{loc 'talents.prerequisite'}}:</label>
+                <label for='prerequisite' style="width: 125px;">{{loc 'talents.prerequisite'}}:</label>
                 <input
                     id='prerequisite'
                     type='text'
@@ -18,7 +18,7 @@
             </div>
 
             <div class='twd-field gear-field'>
-                <label>{{loc 'skill'}}</label>
+                <label style="width: 125px;">Perícia:</label>
                 <select name='system.skill'>
                     {{selectOptions skills selected=system.skill}}        
                     <option value="pericia" {{#if (eq system.skill "pericia")}}selected{{/if}}>Perícia de Classe</option>            
@@ -26,7 +26,7 @@
             </div>
 
             <div class='twd-field gear-field'>
-                <label>{{loc 'equipment.bonus'}}</label>
+                <label style="width: 125px;">Valor (Bônus):</label>
                 <select data-dtype='Number' name='system.bonus'>
                     <option value='0' {{isSelected (eq system.bonus 0)}}>-</option>
                     <option value='1' {{isSelected (eq system.bonus 1)}}>1</option>
@@ -41,6 +41,30 @@
                     <option value='10' {{isSelected (eq system.bonus 10)}}>10</option>
                 </select>
             </div>
+
+
+
+            <div class='twd-field gear-field'>
+                <label style="width: 125px;">Perícia (Penalidade):</label>
+                <select name='system.penaltySkill'>
+                    {{selectOptions skills selected=system.penaltySkill}}
+                </select>
+            </div>
+
+            <div class='twd-field gear-field'>
+                <label style="width: 125px;">Valor (Penalidade):</label>
+                <select data-dtype='Number' name='system.penaltyValue'>
+                    <option value='0' {{isSelected (eq system.penaltyValue 0)}}>-</option>
+                    <option value='-1' {{isSelected (eq system.penaltyValue -1)}}>-1</option>
+                    <option value='-2' {{isSelected (eq system.penaltyValue -2)}}>-2</option>
+                    <option value='-3' {{isSelected (eq system.penaltyValue -3)}}>-3</option>
+                    <option value='-4' {{isSelected (eq system.penaltyValue -4)}}>-4</option>
+                    <option value='-5' {{isSelected (eq system.penaltyValue -5)}}>-5</option>
+                </select>
+            </div>
+
+
+
 
             <div class='twd-field long'>
                 <label>{{loc 'description'}}:</label>
